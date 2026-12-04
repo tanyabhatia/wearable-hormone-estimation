@@ -1,0 +1,10 @@
+# mcPHASES is restricted-access (PhysioNet credentialed data use agreement): never commit data or outputs
+data/
+results/
+checkpoints/
+*.npz
+*.csv
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

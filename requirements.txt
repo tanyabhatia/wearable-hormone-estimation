@@ -1,0 +1,8 @@
+# Tested with Python 3.11
+numpy>=2.0
+pandas>=2.2
+scipy>=1.11
+scikit-learn>=1.4
+torch>=2.2
+matplotlib>=3.8
+tabpfn>=2.0        # only for the TabPFN models (steps 7 and 8)
