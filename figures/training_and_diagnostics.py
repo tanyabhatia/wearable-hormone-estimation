@@ -109,8 +109,9 @@ def cls_preds(task, model):
     return average_seeds(with_targets(p, task, "temporal", ex), "classification")
 
 
-COLS = {"calendar": ("Calendar", "#8a8a8a"), "linear": ("Logistic regression", "#2a9d8f"), "gru_md": ("GRU + MD", "#1f5fbf")}
-fig, axes = plt.subplots(1, 2, figsize=(5.2, 2.2), gridspec_kw={"wspace": 0.35})
+COLS = {"calendar": ("Calendar", "#b0b0b0"), "person_calendar": ("Personalized calendar", "#6b6b6b"),
+        "linear": ("Logistic regression", "#2a9d8f"), "gru": ("GRU", "#8fb4e8"), "gru_md": ("GRU + MD", "#1f5fbf")}
+fig, axes = plt.subplots(1, 2, figsize=(5.6, 2.4), gridspec_kw={"wspace": 0.35})
 surge_lines = []
 for m, (name, col) in COLS.items():
     d = cls_preds("lh_surge", m)
