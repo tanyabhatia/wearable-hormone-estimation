@@ -3,7 +3,7 @@
     python -m figures.error_analysis      (from the repository root; after evaluation.evaluate)
 
 Temporal split (test days 41-90), saved predictions only; no training. Models: GRU + MD (the report's main deep
-model), the calendar baseline, and the person's median. Seeds are averaged and the window is the one chosen on
+model), the calendar baseline, and the person's median (the top-10% error share is also computed for every regression model). Seeds are averaged and the window is the one chosen on
 validation, exactly as in the reported results (evaluation.evaluate helpers).
 
 Figure E1 (fig_e1_where_the_error_is): LH and E3G error by measured level; share of total error from the highest days.
@@ -110,6 +110,18 @@ ax.set_xlabel("Test days, highest measured first (%)", fontsize=7)
 ax.set_ylabel("Share of total error (%)", fontsize=7)
 ax.set_title("Error comes from the highest days", fontsize=7.5, pad=4)
 ax.legend(frameon=False, fontsize=6.2, loc="lower right", title="GRU + MD, share of error", title_fontsize=6.2)
+
+# the same top-10% share for every regression model (numbers only), to check the pattern is not specific to GRU + MD
+ALL_MODELS = ["calendar", "person_median", "person_calendar", "linear", "tabpfn", "cnn", "cnn_md", "gru", "gru_md"]
+for task, label in [("lh_level", "LH"), ("e3g_level", "E3G")]:
+    tops = {}
+    for m in ALL_MODELS:
+        d = load(task, m, ex).sort_values("y", ascending=False)
+        share = np.cumsum(d.abs_err.to_numpy()) / d.abs_err.sum()
+        tops[m] = share[int(np.ceil(0.1 * len(d))) - 1] * 100
+    numbers.append(f"E1 {label}, every model: the top 10% of days account for {min(tops.values()):.0f}-"
+                   f"{max(tops.values()):.0f}% of the total absolute error ("
+                   + ", ".join(f"{m} {v:.0f}%" for m, v in tops.items()) + ")")
 style(ax)
 for a, lab in zip(axes, "abc"):
     a.text(-0.2, 1.08, lab, transform=a.transAxes, fontsize=9, fontweight="bold", va="bottom")
